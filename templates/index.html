@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}RCM Company — Revenue Cycle Services{% endblock %}
+{% block content %}
+<!-- Hero -->
+<section class="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-2 gap-12 items-center">
+  <div>
+    <span class="px-2 py-1 text-sm bg-blue-100 text-blue-700 rounded">Healthcare BPO • Medical Billing • Coding</span>
+    <h1 class="text-4xl font-extrabold mt-4 leading-tight">Offshore Revenue Cycle Services that scale with your practice</h1>
+    <p class="mt-4 text-gray-200">Improve collections, reduce denials, and unlock visibility across your RCM—without extra overhead.</p>
+    <div class="mt-6 flex gap-3">
+      <a href="#contact" class="bg-blue-600 text-white px-4 py-2 rounded">Talk to an Expert</a>
+      <a href="#services" class="border px-4 py-2 rounded">Explore Services</a>
+    </div>
+    <p class="mt-6 text-sm text-gray-200"><strong>60+ customers</strong> across practices, hospitals & RCM vendors.</p>
+  </div>
+  <div class="border rounded-xl p-6 shadow bg-white text-gray-800">
+    <h2 class="font-bold text-lg mb-4">Quick Benefits Assessment</h2>
+    <form class="grid gap-3" method="post" action="{{ url_for('contact') }}">
+      {{ form.hidden_tag() }}
+      {{ form.first_name(class="border rounded p-2", placeholder="First name") }}
+      {{ form.organization(class="border rounded p-2", placeholder="Organization") }}
+      <div class="grid grid-cols-2 gap-3">
+        {{ form.email(class="border rounded p-2", placeholder="Work Email", type="email") }}
+        {{ form.phone(class="border rounded p-2", placeholder="Phone", type="tel") }}
+      </div>
+      {{ form.message(class="border rounded p-2", rows="4", placeholder="Tell us about your RCM goals") }}
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Request Assessment</button>
+      <p class="text-xs text-gray-500 text-center">By submitting, you agree to our privacy policy.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-16 border-t border-white/20">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl font-bold mb-6">Revenue Cycle Services</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for block in [
+        ('Patient Access', ['Eligibility Verification','Prior Authorization','Patient Scheduling','Registration']),
+        ('Mid-Cycle (Coding & HIM)', ['Medical Coding & Audit','Clinical Documentation','Charge Entry','Claim Submission']),
+        ('Back Office', ['A/R Follow-up','Denial Management','Payment Posting','Refunds & Appeals']),
+        ('RCM Transformation', ['Analytics & KPIs','Automation (RPA)','EHR/RCM Setup','Compliance & Training'])
+      ] %}
+      <div class="border rounded p-4 shadow bg-white/10 backdrop-blur-sm border-white/20">
+        <h3 class="font-semibold mb-2">{{ block[0] }}</h3>
+        <ul class="text-sm text-gray-200 space-y-1">
+          {% for item in block[1] %}
+          <li>• {{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Let’s talk</h2>
+      <p class="text-gray-600 mb-6">Tell us about your goals and we’ll share a tailored plan to improve your revenue cycle performance.</p>
+      <ul class="space-y-2 text-sm text-gray-700">
+        <li>📞 +919994921088</li>
+        <li>✉️ innovationlabservices@gmail.com</li>
+        <li>📍 Chennai, India</li>
+      </ul>
+    </div>
+    <div class="border rounded-xl p-6 shadow bg-white">
+      <h2 class="font-bold text-lg mb-4">Contact Form</h2>
+      <form class="grid gap-3" method="post" action="{{ url_for('contact') }}">
+        {{ form.hidden_tag() }}
+        <div class="grid grid-cols-2 gap-3">
+          {{ form.first_name(class="border rounded p-2", placeholder="First name") }}
+          {{ form.last_name(class="border rounded p-2", placeholder="Last name") }}
+        </div>
+        {{ form.organization(class="border rounded p-2", placeholder="Organization") }}
+        <div class="grid grid-cols-2 gap-3">
+          {{ form.email(class="border rounded p-2", placeholder="Email", type="email") }}
+          {{ form.phone(class="border rounded p-2", placeholder="Phone", type="tel") }}
+        </div>
+        {{ form.message(class="border rounded p-2", rows="4", placeholder="How can we help?") }}
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Send Message</button>
+        <p class="text-xs text-gray-500 text-center">If you are a job seeker, please apply via Careers—not this form.</p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
